@@ -20,7 +20,6 @@
             --red-glow: #ff4d6d;
             --steel-silver: #e2e8f0;
             --bg-image: url('https://photos.pinksale.finance/file/pinksale-logo-upload/1790375348672-4de629a77b910ca4b3f245dda1b233f0.png');
-            --bebo-cover-img: url('https://photos.pinksale.finance/file/pinksale-logo-upload/1796334228675-35fc8c2ffc998a3c9c344104cc32b977.png');
         }
 
         * {
@@ -1075,20 +1074,20 @@
         }
 
         /* ======================================================= */
-        /* PORTADA RECTANGULAR + CUADRÍCULA GRANDE 2x2 $BEBO      */
+        /* PORTADA RECTANGULAR WOW + CONTENEDORES 2x2 ELECTRÓNICOS */
         /* ======================================================= */
         .bebo-cover-banner {
             position: relative;
             width: 100%;
             aspect-ratio: 16 / 7;
-            min-height: 145px;
-            max-height: 250px;
+            min-height: 150px;
+            max-height: 255px;
             border-radius: 18px;
             overflow: hidden;
             border: 2px solid var(--dragon-blue);
-            box-shadow: 0 0 26px rgba(0, 242, 254, 0.35), inset 0 0 22px rgba(0, 255, 136, 0.15);
             margin: 14px 0 18px 0;
             background: #061224;
+            animation: wowCoverPulse 3.6s infinite ease-in-out;
         }
 
         .bebo-cover-banner img {
@@ -1096,20 +1095,61 @@
             height: 100%;
             object-fit: cover;
             display: block;
-            filter: contrast(1.06) saturate(1.12);
+            filter: contrast(1.08) saturate(1.18);
+            transition: transform 0.5s ease;
+        }
+
+        .bebo-cover-banner:hover img {
+            transform: scale(1.04);
+        }
+
+        .bebo-cover-frame-glow {
+            position: absolute;
+            inset: 0;
+            border-radius: 18px;
+            border: 1px solid rgba(0, 255, 136, 0.55);
+            box-shadow: inset 0 0 28px rgba(0, 242, 254, 0.35), inset 0 0 16px rgba(0, 255, 136, 0.22);
+            pointer-events: none;
         }
 
         .bebo-cover-shine {
             position: absolute;
             inset: 0;
-            background: linear-gradient(115deg, transparent 20%, rgba(0, 242, 254, 0.16) 45%, rgba(255, 255, 255, 0.12) 50%, transparent 75%);
+            background: linear-gradient(112deg, transparent 15%, rgba(0, 255, 136, 0.16) 40%, rgba(255, 255, 255, 0.26) 49%, rgba(0, 242, 254, 0.2) 58%, transparent 82%);
             pointer-events: none;
-            animation: coverSweep 4.2s infinite ease-in-out;
+            animation: coverSweep 3.4s infinite ease-in-out;
+        }
+
+        .cover-corner-spark {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #ffffff;
+            box-shadow: 0 0 10px #00f2fe, 0 0 18px #00ff88;
+            pointer-events: none;
+            z-index: 4;
+        }
+
+        .ccs-1 { top: 8px; left: 10px; animation: sparkDriftA 2.2s infinite ease-out; }
+        .ccs-2 { top: 8px; right: 10px; animation: sparkDriftB 2.5s infinite ease-out 0.5s; background: #00ff88; }
+        .ccs-3 { bottom: 8px; left: 12px; animation: sparkDriftC 2.4s infinite ease-out 0.9s; background: #00f2fe; }
+        .ccs-4 { bottom: 8px; right: 12px; animation: sparkDriftD 2.6s infinite ease-out 1.3s; }
+
+        @keyframes wowCoverPulse {
+            0%, 100% {
+                box-shadow: 0 0 24px rgba(0, 242, 254, 0.35), 0 0 12px rgba(0, 255, 136, 0.2);
+                border-color: var(--dragon-blue);
+            }
+            50% {
+                box-shadow: 0 0 38px rgba(0, 242, 254, 0.62), 0 0 24px rgba(0, 255, 136, 0.42);
+                border-color: var(--green-glow);
+            }
         }
 
         @keyframes coverSweep {
-            0% { transform: translateX(-100%); }
-            60%, 100% { transform: translateX(100%); }
+            0% { transform: translateX(-110%); }
+            55%, 100% { transform: translateX(110%); }
         }
 
         .grid-links-2x2 {
@@ -1124,49 +1164,166 @@
             position: relative;
             text-decoration: none;
             color: #ffffff;
-            background: linear-gradient(155deg, rgba(12, 26, 54, 0.92), rgba(5, 12, 26, 0.96));
-            border: 2px solid rgba(0, 242, 254, 0.75);
+            background: linear-gradient(155deg, rgba(8, 22, 46, 0.94), rgba(3, 10, 22, 0.98));
+            border: 2px solid rgba(0, 242, 254, 0.8);
             border-radius: 18px;
             padding: 18px 12px 15px 12px;
-            min-height: 215px;
+            min-height: 235px;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: space-between;
             transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
             overflow: hidden;
+            animation: beboCardElectricPulse 3.2s infinite ease-in-out;
+        }
+
+        .card-link-big .card-scene-photo {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.24;
+            filter: saturate(1.35) contrast(1.15) brightness(0.85);
+            z-index: 0;
+            pointer-events: none;
+            transition: transform 0.45s ease, opacity 0.35s ease;
+        }
+
+        .card-link-big::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(circle at 50% 35%, rgba(0, 242, 254, 0.22), rgba(3, 10, 22, 0.86) 72%),
+                repeating-linear-gradient(
+                    90deg,
+                    transparent 0px,
+                    transparent 28px,
+                    rgba(0, 242, 254, 0.14) 29px,
+                    rgba(0, 255, 136, 0.18) 30px,
+                    transparent 31px
+                );
+            z-index: 1;
+            pointer-events: none;
         }
 
         .card-link-big::after {
             content: "";
             position: absolute;
             top: 0;
-            left: -120%;
-            width: 80%;
+            left: -130%;
+            width: 85%;
             height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(0, 255, 136, 0.14), rgba(0, 242, 254, 0.22), transparent);
-            transform: skewX(-20deg);
-            transition: left 0.55s ease;
+            background: linear-gradient(90deg, transparent, rgba(0, 255, 136, 0.18), rgba(255, 255, 255, 0.28), rgba(0, 242, 254, 0.26), transparent);
+            transform: skewX(-22deg);
+            animation: cardBoltSweep 3.8s infinite ease-in-out;
+            z-index: 2;
             pointer-events: none;
         }
 
+        .card-link-big > *:not(.card-scene-photo) {
+            position: relative;
+            z-index: 4;
+        }
+
+        .card-bolt-svg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 3;
+            pointer-events: none;
+            overflow: visible;
+        }
+
+        .card-bolt-line {
+            fill: none;
+            stroke: #00f2fe;
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            stroke-dasharray: 180;
+            stroke-dashoffset: 180;
+            filter: drop-shadow(0 0 6px #00f2fe) drop-shadow(0 0 10px #00ff88);
+            animation: miniCardBoltStrike 2.1s infinite linear;
+        }
+
+        .card-bolt-line.alt {
+            stroke: #00ff88;
+            stroke-width: 1.4;
+            animation: miniCardBoltStrike 2.6s infinite linear 0.7s;
+        }
+
+        .card-sparks-mini {
+            position: absolute;
+            inset: 0;
+            z-index: 5;
+            pointer-events: none;
+        }
+
+        .m-spark {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: #ffffff;
+            box-shadow: 0 0 8px #00f2fe, 0 0 14px #00ff88;
+            opacity: 0;
+        }
+
+        .m-spark.ms-a { top: 14px; left: 14px; animation: sparkDriftA 2.1s infinite ease-out; }
+        .m-spark.ms-b { top: 16px; right: 14px; animation: sparkDriftB 2.4s infinite ease-out 0.4s; background: #00ff88; }
+        .m-spark.ms-c { bottom: 18px; left: 16px; animation: sparkDriftC 2.2s infinite ease-out 0.8s; background: #00f2fe; }
+        .m-spark.ms-d { bottom: 16px; right: 16px; animation: sparkDriftD 2.5s infinite ease-out 1.1s; }
+
         .card-link-big:hover {
-            transform: translateY(-4px) scale(1.01);
+            transform: translateY(-4px) scale(1.015);
             border-color: var(--green-glow);
-            box-shadow: 0 0 26px rgba(0, 242, 254, 0.55), 0 0 14px rgba(0, 255, 136, 0.35);
+            box-shadow: 0 0 28px rgba(0, 242, 254, 0.65), 0 0 18px rgba(0, 255, 136, 0.42);
         }
 
-        .card-link-big:hover::after {
-            left: 140%;
+        .card-link-big:hover .card-scene-photo {
+            opacity: 0.36;
+            transform: scale(1.06);
         }
 
-        .card-link-big img {
-            width: 74px;
-            height: 74px;
+        @keyframes beboCardElectricPulse {
+            0%, 100% {
+                box-shadow: 0 0 18px rgba(0, 242, 254, 0.25), inset 0 0 12px rgba(0, 242, 254, 0.12);
+            }
+            48% {
+                box-shadow: 0 0 28px rgba(0, 242, 254, 0.45), 0 0 14px rgba(0, 255, 136, 0.25);
+            }
+            50% {
+                box-shadow: 0 0 14px rgba(0, 242, 254, 0.18);
+            }
+            52% {
+                box-shadow: 0 0 32px rgba(0, 255, 136, 0.38), 0 0 20px rgba(0, 242, 254, 0.45);
+            }
+        }
+
+        @keyframes cardBoltSweep {
+            0% { left: -130%; }
+            55%, 100% { left: 140%; }
+        }
+
+        @keyframes miniCardBoltStrike {
+            0% { stroke-dashoffset: 180; opacity: 0; }
+            15% { opacity: 1; }
+            45% { stroke-dashoffset: 0; opacity: 1; }
+            62% { opacity: 0; }
+            100% { stroke-dashoffset: 0; opacity: 0; }
+        }
+
+        .card-link-big img.card-avatar-ring {
+            width: 76px;
+            height: 76px;
             object-fit: cover;
             border-radius: 50%;
             border: 2.5px solid var(--green-glow);
-            box-shadow: 0 0 16px rgba(0, 242, 254, 0.65);
+            box-shadow: 0 0 18px rgba(0, 242, 254, 0.8), 0 0 10px rgba(0, 255, 136, 0.55);
             margin-bottom: 10px;
         }
 
@@ -1174,7 +1331,8 @@
             font-family: 'Poppins', sans-serif;
             font-size: 0.78rem;
             line-height: 1.38;
-            color: #dbeafe;
+            color: #e2f1ff;
+            text-shadow: 0 1px 6px rgba(0, 0, 0, 0.95);
             margin: 0 0 12px 0;
             max-width: 240px;
         }
@@ -1184,72 +1342,149 @@
             width: 100%;
             padding: 7px 8px;
             border-radius: 10px;
-            background: rgba(0, 242, 254, 0.12);
-            border: 1px solid rgba(0, 255, 136, 0.55);
+            background: rgba(0, 242, 254, 0.16);
+            border: 1px solid rgba(0, 255, 136, 0.65);
+            box-shadow: 0 0 12px rgba(0, 242, 254, 0.25);
             font-family: 'Orbitron', sans-serif;
             font-size: 0.76rem;
             font-weight: 800;
             letter-spacing: 0.8px;
             color: var(--green-glow);
-            text-shadow: 0 0 8px rgba(0, 255, 136, 0.45);
+            text-shadow: 0 0 8px rgba(0, 255, 136, 0.55);
         }
 
         /* ======================================================= */
-        /* TARJETA FINAL DE CIERRE: IR A ZAARD WEB                 */
+        /* BLOQUE INDEPENDIENTE FINAL: IMAGEN REDONDA ORBITAL + ZAARD WEB */
         /* ======================================================= */
-        .zaard-web-final-card {
+        .zaard-orbital-footer-block {
+            position: relative;
             display: flex;
             flex-direction: column;
             align-items: center;
-            text-decoration: none;
-            color: #ffffff;
-            background: linear-gradient(155deg, rgba(10, 28, 56, 0.94), rgba(4, 14, 28, 0.98));
+            justify-content: center;
+            background: linear-gradient(155deg, rgba(8, 24, 48, 0.9), rgba(4, 12, 26, 0.96));
             border: 2px solid var(--green-glow);
-            border-radius: 20px;
-            padding: 16px;
-            margin: 22px 0 14px 0;
-            box-shadow: 0 0 28px rgba(0, 255, 136, 0.25), 0 0 18px rgba(0, 242, 254, 0.25);
-            transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
-        }
-
-        .zaard-web-final-card:hover {
-            transform: translateY(-4px);
-            border-color: var(--dragon-blue);
-            box-shadow: 0 0 34px rgba(0, 242, 254, 0.55), 0 0 22px rgba(0, 255, 136, 0.4);
-        }
-
-        .zaard-web-final-img-wrap {
-            position: relative;
-            width: 100%;
-            aspect-ratio: 16 / 7;
-            min-height: 140px;
-            max-height: 240px;
-            border-radius: 14px;
+            border-radius: 24px;
+            padding: 26px 14px 22px 14px;
+            margin: 26px 0 16px 0;
+            backdrop-filter: blur(10px);
             overflow: hidden;
-            border: 1.5px solid rgba(0, 242, 254, 0.7);
-            margin-bottom: 14px;
         }
 
-        .zaard-web-final-img-wrap img {
+        .zaard-orbit-stage {
+            position: relative;
+            width: 310px;
+            height: 310px;
+            margin: 4px auto 16px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .zaard-orbit-ring-1 {
+            position: absolute;
+            width: 222px;
+            height: 222px;
+            border-radius: 50%;
+            border: 1.6px dashed rgba(0, 255, 136, 0.55);
+            box-shadow: 0 0 16px rgba(0, 255, 136, 0.25);
+            animation: spinCW 16s linear infinite;
+            pointer-events: none;
+        }
+
+        .zaard-orbit-ring-2 {
+            position: absolute;
+            width: 282px;
+            height: 282px;
+            border-radius: 50%;
+            border: 1.5px dashed rgba(0, 242, 254, 0.45);
+            box-shadow: 0 0 18px rgba(0, 242, 254, 0.22);
+            animation: spinCCW 24s linear infinite;
+            pointer-events: none;
+        }
+
+        .zaard-round-core {
+            position: relative;
+            z-index: 5;
+            width: 146px;
+            height: 146px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 3px solid var(--green-glow);
+            box-shadow: 0 0 32px rgba(0, 255, 136, 0.85), 0 0 56px rgba(0, 242, 254, 0.55);
+            animation: floatBebo 3.2s ease-in-out infinite;
+        }
+
+        .zaard-round-core img {
             width: 100%;
             height: 100%;
             object-fit: cover;
             display: block;
         }
 
-        .zaard-web-final-tag {
-            display: inline-block;
+        .zaard-footer-orbit-coin {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 32px;
+            height: 32px;
+            margin-top: -16px;
+            margin-left: -16px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 2px solid var(--dragon-blue);
+            box-shadow: 0 0 12px rgba(0, 242, 254, 0.85), 0 0 8px rgba(0, 255, 136, 0.55);
+            background: #06101a;
+            z-index: 6;
+            animation: orbit8Footer linear infinite;
+        }
+
+        .zaard-footer-orbit-coin img {
             width: 100%;
-            padding: 11px 14px;
-            border-radius: 12px;
-            background: linear-gradient(90deg, rgba(0, 255, 136, 0.18), rgba(0, 242, 254, 0.2));
-            border: 1.5px solid var(--green-glow);
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .fo-1 { animation-duration: 20s; animation-delay: 0s; }
+        .fo-2 { animation-duration: 20s; animation-delay: -2.5s; }
+        .fo-3 { animation-duration: 20s; animation-delay: -5s; }
+        .fo-4 { animation-duration: 20s; animation-delay: -7.5s; }
+        .fo-5 { animation-duration: 20s; animation-delay: -10s; }
+        .fo-6 { animation-duration: 20s; animation-delay: -12.5s; }
+        .fo-7 { animation-duration: 20s; animation-delay: -15s; }
+        .fo-8 { animation-duration: 20s; animation-delay: -17.5s; }
+
+        @keyframes orbit8Footer {
+            from { transform: rotate(0deg) translateX(134px) rotate(0deg); }
+            to { transform: rotate(360deg) translateX(134px) rotate(-360deg); }
+        }
+
+        .zaard-web-cta-btn {
+            display: inline-block;
+            text-decoration: none;
+            width: 100%;
+            max-width: 420px;
+            padding: 13px 18px;
+            border-radius: 14px;
+            background: linear-gradient(90deg, rgba(0, 255, 136, 0.2), rgba(0, 242, 254, 0.24));
+            border: 2px solid var(--green-glow);
             font-family: 'Orbitron', sans-serif;
-            font-size: 0.88rem;
+            font-size: 0.92rem;
             font-weight: 900;
-            letter-spacing: 1.2px;
+            letter-spacing: 1.4px;
             color: var(--green-glow);
-            text-shadow: 0 0 10px rgba(0, 255, 136, 0.55);
+            text-shadow: 0 0 12px rgba(0, 255, 136, 0.65);
+            box-shadow: 0 0 22px rgba(0, 255, 136, 0.28);
+            transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease, color 0.25s ease;
+        }
+
+        .zaard-web-cta-btn:hover {
+            transform: translateY(-3px) scale(1.02);
+            background: linear-gradient(90deg, #00ff88, #00f2fe);
+            color: #03110a;
+            text-shadow: none;
+            box-shadow: 0 0 30px rgba(0, 242, 254, 0.75);
         }
 
         .footer {
@@ -1354,8 +1589,8 @@
             .zaard-floating-divider { height: 110px; }
             .zfd-emblem-core { width: 80px; height: 80px; }
             .grid-links-2x2 { gap: 12px; }
-            .card-link-big { padding: 14px 8px 12px 8px; min-height: 195px; }
-            .card-link-big img { width: 62px; height: 62px; }
+            .card-link-big { padding: 14px 8px 12px 8px; min-height: 210px; }
+            .card-link-big img.card-avatar-ring { width: 62px; height: 62px; }
             .card-link-desc { font-size: 0.73rem; }
             .card-link-tag { font-size: 0.7rem; }
         }
@@ -1374,6 +1609,15 @@
             .splash-message-wide { font-size: 0.86rem; line-height: 1.55; }
             .quantum-title { font-size: 1.85rem; }
             .chart-frame-wrap { height: 340px; }
+            .zaard-orbit-stage { width: 280px; height: 280px; }
+            .zaard-orbit-ring-1 { width: 196px; height: 196px; }
+            .zaard-orbit-ring-2 { width: 250px; height: 250px; }
+            .zaard-round-core { width: 128px; height: 128px; }
+            .zaard-footer-orbit-coin { width: 28px; height: 28px; margin-top: -14px; margin-left: -14px; }
+            @keyframes orbit8Footer {
+                from { transform: rotate(0deg) translateX(118px) rotate(0deg); }
+                to { transform: rotate(360deg) translateX(118px) rotate(-360deg); }
+            }
         }
     </style>
 </head>
@@ -1700,7 +1944,7 @@
             </div>
         </div>
 
-        <!-- PORTADA RECTANGULAR + CUADRÍCULA GRANDE 2x2 $BEBO -->
+        <!-- PORTADA RECTANGULAR WOW + CONTENEDORES 2x2 ELECTRÓNICOS $BEBO -->
         <div class="section electric-card">
             <div class="card-sparks">
                 <span class="c-spark cs1"></span>
@@ -1710,54 +1954,120 @@
             </div>
             <h2>🌐 CONEXIÓN DIRECTA $BEBO</h2>
 
-            <!-- Portada rectangular encima de la cuadrícula -->
+            <!-- Portada rectangular con efecto WOW -->
             <div class="bebo-cover-banner" id="beboCoverBox">
                 <img id="beboCoverImg" src="https://photos.pinksale.finance/file/pinksale-logo-upload/1796334228675-35fc8c2ffc998a3c9c344104cc32b977.png" alt="Portada BEBO TOKEN">
+                <div class="bebo-cover-frame-glow"></div>
                 <div class="bebo-cover-shine"></div>
+                <span class="cover-corner-spark ccs-1"></span>
+                <span class="cover-corner-spark ccs-2"></span>
+                <span class="cover-corner-spark ccs-3"></span>
+                <span class="cover-corner-spark ccs-4"></span>
             </div>
 
-            <!-- Cuadrícula 2 arriba y 2 abajo -->
+            <!-- Cuadrícula 2 arriba y 2 abajo con fotos, rayos y chispas -->
             <div class="grid-links-2x2">
                 <a href="https://bscscan.com/token/0x500deeAc1a34CFFaEF96cC50c0366c192B69AB6E" target="_blank" class="card-link-big">
-                    <img src="https://photos.pinksale.finance/file/pinksale-logo-upload/1796324116063-405563c3c84e9fa6b2091fc6e4da4ca0.png" alt="Logo BEBO BscScan">
+                    <img class="card-scene-photo" src="https://photos.pinksale.finance/file/pinksale-logo-upload/1796334228675-35fc8c2ffc998a3c9c344104cc32b977.png" alt="Escena BscScan BEBO">
+                    <svg class="card-bolt-svg" viewBox="0 0 260 220" preserveAspectRatio="none">
+                        <polyline class="card-bolt-line" points="12,35 58,22 92,46 135,28 184,52 246,32" />
+                        <polyline class="card-bolt-line alt" points="16,184 68,165 112,192 162,168 210,188 244,174" />
+                    </svg>
+                    <div class="card-sparks-mini">
+                        <span class="m-spark ms-a"></span>
+                        <span class="m-spark ms-b"></span>
+                        <span class="m-spark ms-c"></span>
+                        <span class="m-spark ms-d"></span>
+                    </div>
+                    <img class="card-avatar-ring" src="https://photos.pinksale.finance/file/pinksale-logo-upload/1796324116063-405563c3c84e9fa6b2091fc6e4da4ca0.png" alt="Logo BEBO BscScan">
                     <p class="card-link-desc">Revisa el contrato, titulares y movimientos en BSC.</p>
-                    <span class="card-link-tag">BSCSCAN</span>
+                    <span class="card-link-tag">⚡ BSCSCAN</span>
                 </a>
 
                 <a href="https://pancakeswap.finance/swap?outputCurrency=0x500deeAc1a34CFFaEF96cC50c0366c192B69AB6E" target="_blank" class="card-link-big">
-                    <img src="https://photos.pinksale.finance/file/pinksale-logo-upload/1796324300590-eb3e056fd3fbd05f4163b26199d7dacc.png" alt="Logo BEBO PancakeSwap">
+                    <img class="card-scene-photo" src="https://photos.pinksale.finance/file/pinksale-logo-upload/1790375348672-4de629a77b910ca4b3f245dda1b233f0.png" alt="Escena PancakeSwap BEBO">
+                    <svg class="card-bolt-svg" viewBox="0 0 260 220" preserveAspectRatio="none">
+                        <polyline class="card-bolt-line" points="14,42 64,26 106,52 152,25 198,48 245,36" />
+                        <polyline class="card-bolt-line alt" points="18,178 74,194 124,166 174,192 218,170 245,182" />
+                    </svg>
+                    <div class="card-sparks-mini">
+                        <span class="m-spark ms-a"></span>
+                        <span class="m-spark ms-b"></span>
+                        <span class="m-spark ms-c"></span>
+                        <span class="m-spark ms-d"></span>
+                    </div>
+                    <img class="card-avatar-ring" src="https://photos.pinksale.finance/file/pinksale-logo-upload/1796324300590-eb3e056fd3fbd05f4163b26199d7dacc.png" alt="Logo BEBO PancakeSwap">
                     <p class="card-link-desc">Compra o intercambia $BEBO al instante en PancakeSwap.</p>
-                    <span class="card-link-tag">PANCAKESWAP</span>
+                    <span class="card-link-tag">⚡ PANCAKESWAP</span>
                 </a>
 
                 <a href="https://dexscreener.com/bsc/0x500deeAc1a34CFFaEF96cC50c0366c192B69AB6E" target="_blank" class="card-link-big">
-                    <img src="https://photos.pinksale.finance/file/pinksale-logo-upload/1796324116063-405563c3c84e9fa6b2091fc6e4da4ca0.png" alt="Logo BEBO DexScreener">
+                    <img class="card-scene-photo" src="https://photos.pinksale.finance/file/pinksale-logo-upload/1796334228675-35fc8c2ffc998a3c9c344104cc32b977.png" alt="Escena DexScreener BEBO">
+                    <svg class="card-bolt-svg" viewBox="0 0 260 220" preserveAspectRatio="none">
+                        <polyline class="card-bolt-line" points="12,30 62,50 108,24 156,48 202,26 248,42" />
+                        <polyline class="card-bolt-line alt" points="15,182 65,164 115,190 165,166 212,188 246,172" />
+                    </svg>
+                    <div class="card-sparks-mini">
+                        <span class="m-spark ms-a"></span>
+                        <span class="m-spark ms-b"></span>
+                        <span class="m-spark ms-c"></span>
+                        <span class="m-spark ms-d"></span>
+                    </div>
+                    <img class="card-avatar-ring" src="https://photos.pinksale.finance/file/pinksale-logo-upload/1796324116063-405563c3c84e9fa6b2091fc6e4da4ca0.png" alt="Logo BEBO DexScreener">
                     <p class="card-link-desc">Sigue el gráfico en vivo, precio y operaciones en DEX.</p>
-                    <span class="card-link-tag">DEXSCREENER</span>
+                    <span class="card-link-tag">⚡ DEXSCREENER</span>
                 </a>
 
                 <a href="https://www.dexview.com/bsc/0x500deeAc1a34CFFaEF96cC50c0366c192B69AB6E" target="_blank" class="card-link-big">
-                    <img src="https://photos.pinksale.finance/file/pinksale-logo-upload/1796324300590-eb3e056fd3fbd05f4163b26199d7dacc.png" alt="Logo BEBO DexView">
+                    <img class="card-scene-photo" src="https://photos.pinksale.finance/file/pinksale-logo-upload/1790375348672-4de629a77b910ca4b3f245dda1b233f0.png" alt="Escena DexView BEBO">
+                    <svg class="card-bolt-svg" viewBox="0 0 260 220" preserveAspectRatio="none">
+                        <polyline class="card-bolt-line" points="14,38 66,22 114,48 160,26 206,48 246,34" />
+                        <polyline class="card-bolt-line alt" points="16,184 72,166 122,192 170,168 216,188 245,175" />
+                    </svg>
+                    <div class="card-sparks-mini">
+                        <span class="m-spark ms-a"></span>
+                        <span class="m-spark ms-b"></span>
+                        <span class="m-spark ms-c"></span>
+                        <span class="m-spark ms-d"></span>
+                    </div>
+                    <img class="card-avatar-ring" src="https://photos.pinksale.finance/file/pinksale-logo-upload/1796324300590-eb3e056fd3fbd05f4163b26199d7dacc.png" alt="Logo BEBO DexView">
                     <p class="card-link-desc">Explora liquidez, profundidad y pulso de mercado $BEBO.</p>
-                    <span class="card-link-tag">DEXVIEW</span>
+                    <span class="card-link-tag">⚡ DEXVIEW</span>
                 </a>
             </div>
         </div>
 
-        <!-- CIERRE FINAL CON PORTADA Y ENLACE A ZAARD WEB -->
-        <a href="https://figueredo56.github.io/DAIoficial/" target="_blank" class="zaard-web-final-card electric-card">
+        <!-- BLOQUE INDEPENDIENTE FINAL: IMAGEN REDONDA ORBITAL + IR A ZAARD WEB -->
+        <div class="zaard-orbital-footer-block electric-card">
             <div class="card-sparks">
                 <span class="c-spark cs1"></span>
                 <span class="c-spark cs2"></span>
                 <span class="c-spark cs3"></span>
                 <span class="c-spark cs4"></span>
             </div>
-            <div class="zaard-web-final-img-wrap">
-                <img src="https://photos.pinksale.finance/file/pinksale-logo-upload/1796334228675-35fc8c2ffc998a3c9c344104cc32b977.png" alt="Ir a ZAARD WEB">
-                <div class="bebo-cover-shine"></div>
+
+            <div class="zaard-orbit-stage">
+                <div class="zaard-orbit-ring-1"></div>
+                <div class="zaard-orbit-ring-2"></div>
+
+                <div class="zaard-footer-orbit-coin fo-1"><img src="https://photos.pinksale.finance/file/pinksale-logo-upload/1791940828941-906fd2a3d85625f79d066e5b033f6011.png" alt="ZARD"></div>
+                <div class="zaard-footer-orbit-coin fo-2"><img src="https://photos.pinksale.finance/file/pinksale-logo-upload/1790286307495-7850b9884619f2e0ccb7358994c11b42.png" alt="PANGA"></div>
+                <div class="zaard-footer-orbit-coin fo-3"><img src="https://photos.pinksale.finance/file/pinksale-logo-upload/1790286366724-9003585f30626b9963bd86a5cf26c8ca.png" alt="ZARED"></div>
+                <div class="zaard-footer-orbit-coin fo-4"><img src="https://photos.pinksale.finance/file/pinksale-logo-upload/1790288769685-7d9a89bc13043a812c4889cb55ac4a54.png" alt="ZYM"></div>
+                <div class="zaard-footer-orbit-coin fo-5"><img src="https://photos.pinksale.finance/file/pinksale-logo-upload/1791940828941-906fd2a3d85625f79d066e5b033f6011.png" alt="ZARD"></div>
+                <div class="zaard-footer-orbit-coin fo-6"><img src="https://photos.pinksale.finance/file/pinksale-logo-upload/1790286307495-7850b9884619f2e0ccb7358994c11b42.png" alt="PANGA"></div>
+                <div class="zaard-footer-orbit-coin fo-7"><img src="https://photos.pinksale.finance/file/pinksale-logo-upload/1790286366724-9003585f30626b9963bd86a5cf26c8ca.png" alt="ZARED"></div>
+                <div class="zaard-footer-orbit-coin fo-8"><img src="https://photos.pinksale.finance/file/pinksale-logo-upload/1790288769685-7d9a89bc13043a812c4889cb55ac4a54.png" alt="ZYM"></div>
+
+                <div class="zaard-round-core">
+                    <img src="https://photos.pinksale.finance/file/pinksale-logo-upload/1790286389131-9ffaade2f1b5bc4c51858adc8fdf4bd4.png" alt="ZAARD WEB Core">
+                </div>
             </div>
-            <span class="zaard-web-final-tag">🚀 IR A ZAARD WEB</span>
-        </a>
+
+            <a href="https://figueredo56.github.io/DAIoficial/" target="_blank" class="zaard-web-cta-btn">
+                🚀 IR A ZAARD WEB
+            </a>
+        </div>
 
         <div class="footer">
             <b>BEBO TOKEN ($BEBO)</b> • ZAARD INNOVATION &amp; PANGA EVOLUTION<br>
