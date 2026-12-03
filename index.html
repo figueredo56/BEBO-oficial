@@ -8,7 +8,7 @@
     <meta property="og:type" content="website">
     <meta property="og:title" content="BEBO TOKEN ($BEBO) - La Evolución que Trasciende la Web3">
     <meta property="og:description" content="Forjado con el poder del Dragón y el escudo del Fénix. Telemetría en vivo, gráficas y sincronización total bajo ZAARD INNOVATION & PANGA.">
-    <meta property="og:image" content="https://photos.pinksale.finance/file/pinksale-logo-upload/1796324116063-405563c3c84e9fa6b2091fc6e4da4ca0.png">
+    <meta property="og:image" content="https://photos.pinksale.finance/file/pinksale-logo-upload/1796334228675-35fc8c2ffc998a3c9c344104cc32b977.png">
     
     <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800;900&family=Poppins:wght@300;400;600;700&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
 
@@ -20,6 +20,7 @@
             --red-glow: #ff4d6d;
             --steel-silver: #e2e8f0;
             --bg-image: url('https://photos.pinksale.finance/file/pinksale-logo-upload/1790375348672-4de629a77b910ca4b3f245dda1b233f0.png');
+            --bebo-cover-img: url('https://photos.pinksale.finance/file/pinksale-logo-upload/1796334228675-35fc8c2ffc998a3c9c344104cc32b977.png');
         }
 
         * {
@@ -581,7 +582,7 @@
         .ze3b-spark.sp5 { animation: ze3bSpark5 1.4s infinite ease-out 0.55s; background: #ffffff; box-shadow: 0 0 12px #00e5ff; }
         .ze3b-spark.sp6 { animation: ze3bSpark6 1.35s infinite ease-out 0.3s; background: #00b4ff; box-shadow: 0 0 10px #0080ff; }
         .ze3b-spark.sp7 { animation: ze3bSpark7 1.5s infinite ease-out 0.75s; background: #00e5ff; box-shadow: 0 0 10px #ffffff; }
-        .ze3b-spark.sp8 { animation: ze3bSpark8 1.45s infinite ease-out 0.4s; background: #38b6ff; box-shadow: 0 0 10px #00e5ff; }
+        .ze3b-spark.sp8 { animation: ze3bSpark8 1.45s infinite ease-out 0.4s; background: #38b6ff; box-shadow: 0 0 10px #0080ff; }
 
         .ze3b-arc-sparks {
             position: absolute;
@@ -734,7 +735,7 @@
         .zfd-spark.s8 { animation: zfdSpark8 1.7s infinite ease-out 0.6s; background: #00f2fe; }
 
         /* ======================================================= */
-        /* CONTRATO EXCLUSIVO BEBO & TELEMETRÍA EN VIVO            */
+        /* CONTRATO, RENUNCIA (...0947) & TELEMETRÍA EN VIVO       */
         /* ======================================================= */
         .contract-box {
             background: linear-gradient(135deg, rgba(10, 24, 46, 0.82), rgba(5, 14, 28, 0.9));
@@ -779,6 +780,66 @@
             cursor: pointer;
             transition: all 0.3s ease;
             text-transform: uppercase;
+        }
+
+        .renounce-box {
+            background: linear-gradient(135deg, rgba(8, 26, 36, 0.86), rgba(4, 15, 24, 0.94));
+            border: 2px solid rgba(0, 255, 136, 0.65);
+            border-radius: 20px;
+            padding: 18px 14px;
+            margin: 20px 0;
+            backdrop-filter: blur(8px);
+        }
+
+        .renounce-badge {
+            display: inline-block;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.72rem;
+            color: var(--green-glow);
+            background: rgba(0, 255, 136, 0.12);
+            border: 1px solid rgba(0, 255, 136, 0.45);
+            padding: 4px 12px;
+            border-radius: 20px;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .renounce-hash {
+            background: rgba(0, 0, 0, 0.65);
+            border: 1px solid rgba(0, 255, 136, 0.35);
+            border-radius: 12px;
+            padding: 10px;
+            font-family: monospace;
+            font-size: 0.78rem;
+            color: #a7f3d0;
+            word-break: break-all;
+            margin: 10px 0 14px 0;
+        }
+
+        .renounce-actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .renounce-link-btn {
+            display: inline-block;
+            text-decoration: none;
+            background: rgba(0, 242, 254, 0.14);
+            color: var(--dragon-blue);
+            border: 1px solid var(--dragon-blue);
+            padding: 10px 18px;
+            border-radius: 12px;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            font-size: 0.76rem;
+            transition: all 0.25s ease;
+        }
+
+        .renounce-link-btn:hover {
+            background: var(--dragon-blue);
+            color: #03110a;
         }
 
         .telemetry-panel {
@@ -961,7 +1022,7 @@
 
         .section {
             border: 2px solid rgba(0, 242, 254, 0.45);
-            padding: 22px 16px;
+            padding: 22px 14px;
             border-radius: 20px;
             margin: 22px 0;
             background: linear-gradient(135deg, rgba(10, 22, 42, 0.8), rgba(5, 12, 24, 0.9));
@@ -1013,46 +1074,182 @@
             line-height: 1.4;
         }
 
-        .grid-links {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-            gap: 14px;
-            margin-top: 16px;
+        /* ======================================================= */
+        /* PORTADA RECTANGULAR + CUADRÍCULA GRANDE 2x2 $BEBO      */
+        /* ======================================================= */
+        .bebo-cover-banner {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 7;
+            min-height: 145px;
+            max-height: 250px;
+            border-radius: 18px;
+            overflow: hidden;
+            border: 2px solid var(--dragon-blue);
+            box-shadow: 0 0 26px rgba(0, 242, 254, 0.35), inset 0 0 22px rgba(0, 255, 136, 0.15);
+            margin: 14px 0 18px 0;
+            background: #061224;
         }
 
-        .card-link {
+        .bebo-cover-banner img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            filter: contrast(1.06) saturate(1.12);
+        }
+
+        .bebo-cover-shine {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(115deg, transparent 20%, rgba(0, 242, 254, 0.16) 45%, rgba(255, 255, 255, 0.12) 50%, transparent 75%);
+            pointer-events: none;
+            animation: coverSweep 4.2s infinite ease-in-out;
+        }
+
+        @keyframes coverSweep {
+            0% { transform: translateX(-100%); }
+            60%, 100% { transform: translateX(100%); }
+        }
+
+        .grid-links-2x2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-top: 14px;
+            width: 100%;
+        }
+
+        .card-link-big {
+            position: relative;
             text-decoration: none;
-            color: white;
-            background: linear-gradient(135deg, rgba(15, 28, 60, 0.85), rgba(6, 12, 28, 0.95));
-            border: 2px solid var(--dragon-blue);
-            padding: 14px 10px;
-            border-radius: 16px;
+            color: #ffffff;
+            background: linear-gradient(155deg, rgba(12, 26, 54, 0.92), rgba(5, 12, 26, 0.96));
+            border: 2px solid rgba(0, 242, 254, 0.75);
+            border-radius: 18px;
+            padding: 18px 12px 15px 12px;
+            min-height: 215px;
             display: flex;
             flex-direction: column;
             align-items: center;
-            transition: all 0.3s ease;
+            justify-content: space-between;
+            transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+            overflow: hidden;
         }
 
-        .card-link:hover {
-            transform: translateY(-4px);
+        .card-link-big::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -120%;
+            width: 80%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 255, 136, 0.14), rgba(0, 242, 254, 0.22), transparent);
+            transform: skewX(-20deg);
+            transition: left 0.55s ease;
+            pointer-events: none;
+        }
+
+        .card-link-big:hover {
+            transform: translateY(-4px) scale(1.01);
             border-color: var(--green-glow);
-            box-shadow: 0 0 24px rgba(0, 242, 254, 0.55);
+            box-shadow: 0 0 26px rgba(0, 242, 254, 0.55), 0 0 14px rgba(0, 255, 136, 0.35);
         }
 
-        .card-link img {
-            width: 60px;
-            height: 60px;
+        .card-link-big:hover::after {
+            left: 140%;
+        }
+
+        .card-link-big img {
+            width: 74px;
+            height: 74px;
             object-fit: cover;
             border-radius: 50%;
-            border: 2px solid #e2e8f0;
-            margin-bottom: 8px;
+            border: 2.5px solid var(--green-glow);
+            box-shadow: 0 0 16px rgba(0, 242, 254, 0.65);
+            margin-bottom: 10px;
         }
 
-        .card-link span {
+        .card-link-desc {
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.78rem;
+            line-height: 1.38;
+            color: #dbeafe;
+            margin: 0 0 12px 0;
+            max-width: 240px;
+        }
+
+        .card-link-tag {
+            display: inline-block;
+            width: 100%;
+            padding: 7px 8px;
+            border-radius: 10px;
+            background: rgba(0, 242, 254, 0.12);
+            border: 1px solid rgba(0, 255, 136, 0.55);
             font-family: 'Orbitron', sans-serif;
-            font-size: 0.78em;
+            font-size: 0.76rem;
             font-weight: 800;
-            color: #fff;
+            letter-spacing: 0.8px;
+            color: var(--green-glow);
+            text-shadow: 0 0 8px rgba(0, 255, 136, 0.45);
+        }
+
+        /* ======================================================= */
+        /* TARJETA FINAL DE CIERRE: IR A ZAARD WEB                 */
+        /* ======================================================= */
+        .zaard-web-final-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            color: #ffffff;
+            background: linear-gradient(155deg, rgba(10, 28, 56, 0.94), rgba(4, 14, 28, 0.98));
+            border: 2px solid var(--green-glow);
+            border-radius: 20px;
+            padding: 16px;
+            margin: 22px 0 14px 0;
+            box-shadow: 0 0 28px rgba(0, 255, 136, 0.25), 0 0 18px rgba(0, 242, 254, 0.25);
+            transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+        }
+
+        .zaard-web-final-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--dragon-blue);
+            box-shadow: 0 0 34px rgba(0, 242, 254, 0.55), 0 0 22px rgba(0, 255, 136, 0.4);
+        }
+
+        .zaard-web-final-img-wrap {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 7;
+            min-height: 140px;
+            max-height: 240px;
+            border-radius: 14px;
+            overflow: hidden;
+            border: 1.5px solid rgba(0, 242, 254, 0.7);
+            margin-bottom: 14px;
+        }
+
+        .zaard-web-final-img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .zaard-web-final-tag {
+            display: inline-block;
+            width: 100%;
+            padding: 11px 14px;
+            border-radius: 12px;
+            background: linear-gradient(90deg, rgba(0, 255, 136, 0.18), rgba(0, 242, 254, 0.2));
+            border: 1.5px solid var(--green-glow);
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.88rem;
+            font-weight: 900;
+            letter-spacing: 1.2px;
+            color: var(--green-glow);
+            text-shadow: 0 0 10px rgba(0, 255, 136, 0.55);
         }
 
         .footer {
@@ -1156,6 +1353,11 @@
             .ze3b-center { width: 96px; height: 96px; }
             .zaard-floating-divider { height: 110px; }
             .zfd-emblem-core { width: 80px; height: 80px; }
+            .grid-links-2x2 { gap: 12px; }
+            .card-link-big { padding: 14px 8px 12px 8px; min-height: 195px; }
+            .card-link-big img { width: 62px; height: 62px; }
+            .card-link-desc { font-size: 0.73rem; }
+            .card-link-tag { font-size: 0.7rem; }
         }
 
         @media (max-width: 480px) {
@@ -1193,7 +1395,6 @@
                 <div class="splash-ring-a"></div>
                 <div class="splash-ring-b"></div>
 
-                <!-- 12 monedas: ZARD, PANGA, ZARED, ZYM x 3 -->
                 <div class="orbit-coin c-1"><img src="https://photos.pinksale.finance/file/pinksale-logo-upload/1791940828941-906fd2a3d85625f79d066e5b033f6011.png" alt="ZARD"></div>
                 <div class="orbit-coin c-2"><img src="https://photos.pinksale.finance/file/pinksale-logo-upload/1790286307495-7850b9884619f2e0ccb7358994c11b42.png" alt="PANGA"></div>
                 <div class="orbit-coin c-3"><img src="https://photos.pinksale.finance/file/pinksale-logo-upload/1790286366724-9003585f30626b9963bd86a5cf26c8ca.png" alt="ZARED"></div>
@@ -1209,7 +1410,6 @@
                 <div class="orbit-coin c-11"><img src="https://photos.pinksale.finance/file/pinksale-logo-upload/1790286366724-9003585f30626b9963bd86a5cf26c8ca.png" alt="ZARED"></div>
                 <div class="orbit-coin c-12"><img src="https://photos.pinksale.finance/file/pinksale-logo-upload/1790288769685-7d9a89bc13043a812c4889cb55ac4a54.png" alt="ZYM"></div>
 
-                <!-- Núcleo BEBO grande -->
                 <div class="splash-center-bebo">
                     <img src="https://photos.pinksale.finance/file/pinksale-logo-upload/1796324116063-405563c3c84e9fa6b2091fc6e4da4ca0.png" alt="BEBO Dragon Core">
                 </div>
@@ -1233,9 +1433,7 @@
             <p class="quantum-subtitle">La Evolución que Trasciende la Web3</p>
         </div>
 
-        <!-- ======================================================= -->
-        <!-- SEPARADOR FLOTANTE DE 3 ESFERAS CON RAYOS AZUL POTENTE  -->
-        <!-- ======================================================= -->
+        <!-- SEPARADOR FLOTANTE DE 3 ESFERAS CON RAYOS AZUL POTENTE -->
         <div class="zaard-electric-3-blue-divider">
             <div class="ze3b-energy-beam"></div>
 
@@ -1356,6 +1554,25 @@
             <span class="contract-label">🛡️ Contrato Oficial Exclusivo $BEBO (BNB Smart Chain)</span>
             <div class="contract-address-display" id="beboContract">0x500deeAc1a34CFFaEF96cC50c0366c192B69AB6E</div>
             <button class="copy-btn" onclick="copyBeboContract()" id="copyBtn">📋 COPIAR CONTRATO BEBO</button>
+        </div>
+
+        <!-- RENUNCIA AL CONTRATO (...0947) -->
+        <div class="renounce-box electric-card">
+            <div class="card-sparks">
+                <span class="c-spark cs1"></span>
+                <span class="c-spark cs2"></span>
+                <span class="c-spark cs3"></span>
+                <span class="c-spark cs4"></span>
+            </div>
+            <span class="renounce-badge">✅ RENOUNCE OWNERSHIP VERIFICADA • BSCSCAN</span>
+            <div style="font-family: 'Orbitron', sans-serif; font-size: 0.95rem; color: #ffffff; margin-top: 4px;">
+                Transacción de Renuncia al Contrato (...0947)
+            </div>
+            <div class="renounce-hash" id="renounceTxHash">0x8032b8a361363967ca9bc79a5238d215ba9d69dd3ddb536305c07d5fb30c0947</div>
+            <div class="renounce-actions">
+                <button class="copy-btn" style="padding: 9px 16px; font-size: 0.74rem;" onclick="copyRenounceHash()" id="copyRenounceBtn">📋 COPIAR TX RENUNCIA</button>
+                <a href="https://bscscan.com/tx/0x8032b8a361363967ca9bc79a5238d215ba9d69dd3ddb536305c07d5fb30c0947" target="_blank" class="renounce-link-btn">🔍 VER EN BSCSCAN</a>
+            </div>
         </div>
 
         <!-- RASTREO EN VIVO, GRÁFICA, PULSO DE VOLUMEN Y ÓRDENES $BEBO -->
@@ -1483,7 +1700,7 @@
             </div>
         </div>
 
-        <!-- ACCESOS DIRECTOS EXCLUSIVOS DE BEBO -->
+        <!-- PORTADA RECTANGULAR + CUADRÍCULA GRANDE 2x2 $BEBO -->
         <div class="section electric-card">
             <div class="card-sparks">
                 <span class="c-spark cs1"></span>
@@ -1492,25 +1709,55 @@
                 <span class="c-spark cs4"></span>
             </div>
             <h2>🌐 CONEXIÓN DIRECTA $BEBO</h2>
-            <div class="grid-links">
-                <a href="https://bscscan.com/token/0x500deeAc1a34CFFaEF96cC50c0366c192B69AB6E" target="_blank" class="card-link">
-                    <img src="https://photos.pinksale.finance/file/pinksale-logo-upload/1796324116063-405563c3c84e9fa6b2091fc6e4da4ca0.png" alt="BscScan BEBO">
-                    <span>BSCSCAN BEBO</span>
+
+            <!-- Portada rectangular encima de la cuadrícula -->
+            <div class="bebo-cover-banner" id="beboCoverBox">
+                <img id="beboCoverImg" src="https://photos.pinksale.finance/file/pinksale-logo-upload/1796334228675-35fc8c2ffc998a3c9c344104cc32b977.png" alt="Portada BEBO TOKEN">
+                <div class="bebo-cover-shine"></div>
+            </div>
+
+            <!-- Cuadrícula 2 arriba y 2 abajo -->
+            <div class="grid-links-2x2">
+                <a href="https://bscscan.com/token/0x500deeAc1a34CFFaEF96cC50c0366c192B69AB6E" target="_blank" class="card-link-big">
+                    <img src="https://photos.pinksale.finance/file/pinksale-logo-upload/1796324116063-405563c3c84e9fa6b2091fc6e4da4ca0.png" alt="Logo BEBO BscScan">
+                    <p class="card-link-desc">Revisa el contrato, titulares y movimientos en BSC.</p>
+                    <span class="card-link-tag">BSCSCAN</span>
                 </a>
-                <a href="https://pancakeswap.finance/swap?outputCurrency=0x500deeAc1a34CFFaEF96cC50c0366c192B69AB6E" target="_blank" class="card-link">
-                    <img src="https://photos.pinksale.finance/file/pinksale-logo-upload/1796324300590-eb3e056fd3fbd05f4163b26199d7dacc.png" alt="PancakeSwap BEBO">
-                    <span>PANCAKESWAP</span>
+
+                <a href="https://pancakeswap.finance/swap?outputCurrency=0x500deeAc1a34CFFaEF96cC50c0366c192B69AB6E" target="_blank" class="card-link-big">
+                    <img src="https://photos.pinksale.finance/file/pinksale-logo-upload/1796324300590-eb3e056fd3fbd05f4163b26199d7dacc.png" alt="Logo BEBO PancakeSwap">
+                    <p class="card-link-desc">Compra o intercambia $BEBO al instante en PancakeSwap.</p>
+                    <span class="card-link-tag">PANCAKESWAP</span>
                 </a>
-                <a href="https://www.dexview.com/bsc/0x500deeAc1a34CFFaEF96cC50c0366c192B69AB6E" target="_blank" class="card-link">
-                    <img src="https://photos.pinksale.finance/file/pinksale-logo-upload/1796324116063-405563c3c84e9fa6b2091fc6e4da4ca0.png" alt="DexView BEBO">
-                    <span>DEXVIEW</span>
+
+                <a href="https://dexscreener.com/bsc/0x500deeAc1a34CFFaEF96cC50c0366c192B69AB6E" target="_blank" class="card-link-big">
+                    <img src="https://photos.pinksale.finance/file/pinksale-logo-upload/1796324116063-405563c3c84e9fa6b2091fc6e4da4ca0.png" alt="Logo BEBO DexScreener">
+                    <p class="card-link-desc">Sigue el gráfico en vivo, precio y operaciones en DEX.</p>
+                    <span class="card-link-tag">DEXSCREENER</span>
                 </a>
-                <a href="https://figueredo56.github.io/DAIoficial/" target="_blank" class="card-link">
-                    <img src="https://photos.pinksale.finance/file/pinksale-logo-upload/1791940828941-906fd2a3d85625f79d066e5b033f6011.png" alt="ZAARD Portal">
-                    <span>ZAARD PORTAL</span>
+
+                <a href="https://www.dexview.com/bsc/0x500deeAc1a34CFFaEF96cC50c0366c192B69AB6E" target="_blank" class="card-link-big">
+                    <img src="https://photos.pinksale.finance/file/pinksale-logo-upload/1796324300590-eb3e056fd3fbd05f4163b26199d7dacc.png" alt="Logo BEBO DexView">
+                    <p class="card-link-desc">Explora liquidez, profundidad y pulso de mercado $BEBO.</p>
+                    <span class="card-link-tag">DEXVIEW</span>
                 </a>
             </div>
         </div>
+
+        <!-- CIERRE FINAL CON PORTADA Y ENLACE A ZAARD WEB -->
+        <a href="https://figueredo56.github.io/DAIoficial/" target="_blank" class="zaard-web-final-card electric-card">
+            <div class="card-sparks">
+                <span class="c-spark cs1"></span>
+                <span class="c-spark cs2"></span>
+                <span class="c-spark cs3"></span>
+                <span class="c-spark cs4"></span>
+            </div>
+            <div class="zaard-web-final-img-wrap">
+                <img src="https://photos.pinksale.finance/file/pinksale-logo-upload/1796334228675-35fc8c2ffc998a3c9c344104cc32b977.png" alt="Ir a ZAARD WEB">
+                <div class="bebo-cover-shine"></div>
+            </div>
+            <span class="zaard-web-final-tag">🚀 IR A ZAARD WEB</span>
+        </a>
 
         <div class="footer">
             <b>BEBO TOKEN ($BEBO)</b> • ZAARD INNOVATION &amp; PANGA EVOLUTION<br>
@@ -1537,6 +1784,17 @@
                 btn.innerText = '✅ ¡CONTRATO COPIADO!';
                 setTimeout(() => {
                     btn.innerText = '📋 COPIAR CONTRATO BEBO';
+                }, 2500);
+            });
+        }
+
+        function copyRenounceHash() {
+            const txText = document.getElementById('renounceTxHash').innerText;
+            navigator.clipboard.writeText(txText).then(() => {
+                const btn = document.getElementById('copyRenounceBtn');
+                btn.innerText = '✅ ¡TX COPIADA!';
+                setTimeout(() => {
+                    btn.innerText = '📋 COPIAR TX RENUNCIA';
                 }, 2500);
             });
         }
