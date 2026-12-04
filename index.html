@@ -2279,6 +2279,447 @@
             </div>
         </div>
 
+        <!-- ======================================================= -->
+<!-- YELLOW PAPER GRÁFICO CON CANDELA, IMÁGENES Y SIMULADOR  -->
+<!-- ======================================================= -->
+<div class="section electric-card yp-fire-section" id="beboYellowPaperSection">
+    <img class="yp-bg-art" src="https://photos.pinksale.finance/file/pinksale-logo-upload/1796334228675-35fc8c2ffc998a3c9c344104cc32b977.png" alt="Arte de fondo BEBO candela">
+    <div class="yp-bg-overlay"></div>
+
+    <div class="card-sparks">
+        <span class="c-spark cs1"></span>
+        <span class="c-spark cs2"></span>
+        <span class="c-spark cs3"></span>
+        <span class="c-spark cs4"></span>
+    </div>
+
+    <span class="yp-kicker">🔥 YELLOW PAPER GRÁFICO • ZAARD INNOVATION &amp; PANGA</span>
+    <h2 class="yp-main-heading">
+        UNA LEVANTA A TODAS • SI UNA CAE, TODAS LA LEVANTAN
+    </h2>
+    <p class="yp-lead-copy">
+        <b>BEBO</b>, <b>PANGA</b>, <b>ZARD</b>, <b>ZARED</b> y <b>ZYM</b> en movimiento continuo: burbujas vivas con volumen, ondas energéticas y chispas que se entrelazan. Toca un token o prueba el simulador de impulso y rescate.
+    </p>
+
+    <!-- CONTROLES INTERACTIVOS: IMPULSO O MODO RESCATE -->
+    <div class="yp-sim-toolbar">
+        <button type="button" class="yp-sim-btn mode-boost is-selected" id="btnModeBoost" onclick="setYpMode('boost')">
+            ⚡ SIMULAR IMPULSO EN CADENA
+        </button>
+        <button type="button" class="yp-sim-btn mode-rescue" id="btnModeRescue" onclick="setYpMode('rescue')">
+            🛡️ SIMULAR CAÍDA &amp; RESCATE
+        </button>
+        <button type="button" class="yp-sim-btn mode-reset" onclick="resetYpSimulation()">
+            🔄 RESTAURAR FLUJO
+        </button>
+    </div>
+
+    <div class="yp-sim-status-banner" id="ypSimBanner">
+        🔥 MODO IMPULSO ACTIVO: Toca cualquier token para inyectar energía que alimenta a los demás en cadena.
+    </div>
+
+    <!-- BUBBLE MAP VIVO CON ONDAS Y CHISPAS ENTRELAZADAS -->
+    <div class="yp-bubble-arena" id="ypBubbleArena">
+        <img class="yp-arena-watermark" src="https://photos.pinksale.finance/file/pinksale-logo-upload/1790286389131-9ffaade2f1b5bc4c51858adc8fdf4bd4.png" alt="Núcleo visual ZAARD">
+
+        <svg class="yp-links-svg" viewBox="0 0 700 400" preserveAspectRatio="none">
+            <defs>
+                <linearGradient id="ypGradCandela" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#ff5400" />
+                    <stop offset="45%" stop-color="#00ff88" />
+                    <stop offset="100%" stop-color="#00f2fe" />
+                </linearGradient>
+                <filter id="ypGlow" x="-25%" y="-25%" width="150%" height="150%">
+                    <feGaussianBlur stdDeviation="4" result="blur" />
+                    <feMerge>
+                        <feMergeNode in="blur" />
+                        <feMergeNode in="blur" />
+                        <feMergeNode in="SourceGraphic" />
+                    </feMerge>
+                </filter>
+            </defs>
+
+            <line class="yp-link-line" id="line-BEBO-PANGA" x1="350" y1="192" x2="148" y2="96" stroke="url(#ypGradCandela)" filter="url(#ypGlow)" />
+            <line class="yp-link-line" id="line-BEBO-ZARD" x1="350" y1="192" x2="552" y2="96" stroke="url(#ypGradCandela)" filter="url(#ypGlow)" />
+            <line class="yp-link-line" id="line-BEBO-ZARED" x1="350" y1="192" x2="175" y2="312" stroke="url(#ypGradCandela)" filter="url(#ypGlow)" />
+            <line class="yp-link-line" id="line-BEBO-ZYM" x1="350" y1="192" x2="525" y2="312" stroke="url(#ypGradCandela)" filter="url(#ypGlow)" />
+
+            <line class="yp-link-line secondary" id="line-PANGA-ZARD" x1="148" y1="96" x2="552" y2="96" stroke="#ff9e00" filter="url(#ypGlow)" />
+            <line class="yp-link-line secondary" id="line-PANGA-ZARED" x1="148" y1="96" x2="175" y2="312" stroke="#00ff88" filter="url(#ypGlow)" />
+            <line class="yp-link-line secondary" id="line-ZARD-ZYM" x1="552" y1="96" x2="525" y2="312" stroke="#00f2fe" filter="url(#ypGlow)" />
+            <line class="yp-link-line secondary" id="line-ZARED-ZYM" x1="175" y1="312" x2="525" y2="312" stroke="#ff5400" filter="url(#ypGlow)" />
+        </svg>
+
+        <!-- Chispas entrelazadas cruzando la arena -->
+        <div class="yp-interwoven-sparks" aria-hidden="true">
+            <span class="yp-spark-dot sd-1"></span>
+            <span class="yp-spark-dot sd-2"></span>
+            <span class="yp-spark-dot sd-3"></span>
+            <span class="yp-spark-dot sd-4"></span>
+            <span class="yp-spark-dot sd-5"></span>
+            <span class="yp-spark-dot sd-6"></span>
+        </div>
+
+        <!-- Burbuja central: BEBO -->
+        <button type="button" class="yp-bubble yp-b-bebo active-node" data-token="BEBO" onclick="handleBubbleClick('BEBO')">
+            <span class="yp-wave"></span>
+            <span class="yp-wave wave-2"></span>
+            <img src="https://photos.pinksale.finance/file/pinksale-logo-upload/1796324116063-405563c3c84e9fa6b2091fc6e4da4ca0.png" alt="BEBO">
+            <span class="yp-b-name">BEBO</span>
+            <span class="yp-b-tag" id="tag-BEBO">NÚCLEO • 100%</span>
+        </button>
+
+        <!-- Superior izquierda: PANGA -->
+        <button type="button" class="yp-bubble yp-b-panga" data-token="PANGA" onclick="handleBubbleClick('PANGA')">
+            <span class="yp-wave"></span>
+            <span class="yp-wave wave-2"></span>
+            <img src="https://photos.pinksale.finance/file/pinksale-logo-upload/1790286307495-7850b9884619f2e0ccb7358994c11b42.png" alt="PANGA">
+            <span class="yp-b-name">PANGA</span>
+            <span class="yp-b-tag" id="tag-PANGA">IMPULSO • 94%</span>
+        </button>
+
+        <!-- Superior derecha: ZARD -->
+        <button type="button" class="yp-bubble yp-b-zard" data-token="ZARD" onclick="handleBubbleClick('ZARD')">
+            <span class="yp-wave"></span>
+            <span class="yp-wave wave-2"></span>
+            <img src="https://photos.pinksale.finance/file/pinksale-logo-upload/1791940828941-906fd2a3d85625f79d066e5b033f6011.png" alt="ZARD">
+            <span class="yp-b-name">ZARD</span>
+            <span class="yp-b-tag" id="tag-ZARD">FÉNIX • 96%</span>
+        </button>
+
+        <!-- Inferior izquierda: ZARED -->
+        <button type="button" class="yp-bubble yp-b-zared" data-token="ZARED" onclick="handleBubbleClick('ZARED')">
+            <span class="yp-wave"></span>
+            <span class="yp-wave wave-2"></span>
+            <img src="https://photos.pinksale.finance/file/pinksale-logo-upload/1790286366724-9003585f30626b9963bd86a5cf26c8ca.png" alt="ZARED">
+            <span class="yp-b-name">ZARED</span>
+            <span class="yp-b-tag" id="tag-ZARED">POTENCIA • 91%</span>
+        </button>
+
+        <!-- Inferior derecha: ZYM -->
+        <button type="button" class="yp-bubble yp-b-zym" data-token="ZYM" onclick="handleBubbleClick('ZYM')">
+            <span class="yp-wave"></span>
+            <span class="yp-wave wave-2"></span>
+            <img src="https://photos.pinksale.finance/file/pinksale-logo-upload/1790288769685-7d9a89bc13043a812c4889cb55ac4a54.png" alt="ZYM">
+            <span class="yp-b-name">ZYM</span>
+            <span class="yp-b-tag" id="tag-ZYM">SINCRONÍA • 92%</span>
+        </button>
+    </div>
+
+    <!-- VISOR DINÁMICO DEL CONTRATO Y ROL SELECCIONADO -->
+    <div class="yp-inspector-box" id="ypInspectorBox">
+        <div class="yp-inspector-top">
+            <span id="ypSelectedTitle">⚡ BEBO ($BEBO) • NÚCLEO DE EVOLUCIÓN</span>
+            <span id="ypSelectedBadge">SOPORTE MUTUO ACTIVO</span>
+        </div>
+        <p id="ypSelectedDesc">
+            Conecta el pulso de PANGA, ZARED, ZYM y ZARD en BNB Smart Chain para que la fuerza de cualquiera alimente la estabilidad del conjunto.
+        </p>
+        <div class="yp-contract-line">
+            <code id="ypSelectedContract">0x500deeAc1a34CFFaEF96cC50c0366c192B69AB6E</code>
+            <a id="ypSelectedLink" href="https://bscscan.com/token/0x500deeAc1a34CFFaEF96cC50c0366c192B69AB6E" target="_blank">VER CONTRATO ↗</a>
+        </div>
+    </div>
+
+    <!-- ETAPAS SEPARADAS CON IMÁGENES Y CANDELA -->
+    <div class="yp-stages-stack">
+        <!-- ETAPA 1 -->
+        <div class="yp-stage-card stage-1">
+            <img class="yp-stage-bg-img" src="https://photos.pinksale.finance/file/pinksale-logo-upload/1796324300590-eb3e056fd3fbd05f4163b26199d7dacc.png" alt="Etapa 1 PANGA y BEBO">
+            <div class="yp-stage-inner">
+                <div class="yp-stage-head">
+                    <span class="yp-stage-pill">FASE 01 • ARRANQUE Y ALIMENTACIÓN</span>
+                    <div class="yp-mini-pair">
+                        <img src="https://photos.pinksale.finance/file/pinksale-logo-upload/1790286307495-7850b9884619f2e0ccb7358994c11b42.png" alt="PANGA">
+                        <span>⚡</span>
+                        <img src="https://photos.pinksale.finance/file/pinksale-logo-upload/1796324116063-405563c3c84e9fa6b2091fc6e4da4ca0.png" alt="BEBO">
+                    </div>
+                </div>
+                <h3>PANGA y BEBO alimentando a todos</h3>
+                <p>
+                    <b>PANGA</b> aporta la chispa y fuerza de arranque junto a <b>BEBO</b> para alimentar energía, impulso y flujo hacia <b>ZARED</b>, <b>ZYM</b> y <b>ZARD</b>. Si algún nodo pierde ritmo, la alimentación cruzada empuja desde la base para mantener la red encendida.
+                </p>
+            </div>
+        </div>
+
+        <!-- ETAPA 2 -->
+        <div class="yp-stage-card stage-2">
+            <img class="yp-stage-bg-img" src="https://photos.pinksale.finance/file/pinksale-logo-upload/1796334228675-35fc8c2ffc998a3c9c344104cc32b977.png" alt="Etapa 2 BEBO y ZARD">
+            <div class="yp-stage-inner">
+                <div class="yp-stage-head">
+                    <span class="yp-stage-pill">FASE 02 • RESONANCIA Y EXPANSIÓN</span>
+                    <div class="yp-mini-pair">
+                        <img src="https://photos.pinksale.finance/file/pinksale-logo-upload/1796324116063-405563c3c84e9fa6b2091fc6e4da4ca0.png" alt="BEBO">
+                        <span>🔥</span>
+                        <img src="https://photos.pinksale.finance/file/pinksale-logo-upload/1791940828941-906fd2a3d85625f79d066e5b033f6011.png" alt="ZARD">
+                    </div>
+                </div>
+                <h3>BEBO y ZARD amplificando el núcleo</h3>
+                <p>
+                    Una vez encendida la cadena, <b>BEBO</b> y <b>ZARD</b> actúan como cámara de resonancia: consolidan la identidad del ecosistema, potencian el alcance con <b>ZYM</b> y <b>ZARED</b> y transforman cada ola de actividad en mayor proyección para toda la comunidad.
+                </p>
+            </div>
+        </div>
+
+        <!-- ETAPA 3 -->
+        <div class="yp-stage-card stage-3">
+            <img class="yp-stage-bg-img" src="https://photos.pinksale.finance/file/pinksale-logo-upload/1790286389131-9ffaade2f1b5bc4c51858adc8fdf4bd4.png" alt="Etapa 3 BEBO, ZARD y PANGA">
+            <div class="yp-stage-inner">
+                <div class="yp-stage-head">
+                    <span class="yp-stage-pill">FASE 03 • ESCUDO DE TRÍADA MAESTRA</span>
+                    <div class="yp-mini-pair">
+                        <img src="https://photos.pinksale.finance/file/pinksale-logo-upload/1796324116063-405563c3c84e9fa6b2091fc6e4da4ca0.png" alt="BEBO">
+                        <img src="https://photos.pinksale.finance/file/pinksale-logo-upload/1791940828941-906fd2a3d85625f79d066e5b033f6011.png" alt="ZARD">
+                        <img src="https://photos.pinksale.finance/file/pinksale-logo-upload/1790286307495-7850b9884619f2e0ccb7358994c11b42.png" alt="PANGA">
+                    </div>
+                </div>
+                <h3>BEBO, ZARD y PANGA sosteniendo la red</h3>
+                <p>
+                    En el cierre del ciclo, <b>BEBO</b>, <b>ZARD</b> y <b>PANGA</b> forman el eje de contrapeso junto a <b>ZARED</b> y <b>ZYM</b>: una levanta a todas y, si una atraviesa un retroceso o presión de mercado, las demás la levantan y reequilibran el sistema.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .yp-fire-section {
+        position: relative;
+        overflow: hidden;
+        border: 2px solid #ff7b00 !important;
+        background: linear-gradient(155deg, rgba(22, 8, 28, 0.92), rgba(6, 22, 36, 0.92), rgba(28, 10, 8, 0.94)) !important;
+        box-shadow: 0 0 32px rgba(255, 109, 0, 0.28), 0 0 24px rgba(0, 242, 254, 0.22) !important;
+    }
+
+    .yp-bg-art {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        opacity: 0.22;
+        filter: saturate(1.45) contrast(1.15);
+        pointer-events: none;
+        z-index: 0;
+    }
+
+    .yp-bg-overlay {
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(circle at 50% 35%, rgba(255, 109, 0, 0.16), rgba(0, 242, 254, 0.08) 50%, rgba(5, 10, 20, 0.78) 100%);
+        pointer-events: none;
+        z-index: 1;
+    }
+
+    .yp-fire-section > *:not(.yp-bg-art):not(.yp-bg-overlay) {
+        position: relative;
+        z-index: 2;
+    }
+
+    .yp-kicker {
+        display: inline-block;
+        font-family: 'Orbitron', sans-serif;
+        font-size: 0.72rem;
+        font-weight: 800;
+        color: #ffe66d;
+        background: linear-gradient(90deg, rgba(255, 84, 0, 0.28), rgba(0, 255, 136, 0.18));
+        border: 1px solid rgba(255, 158, 0, 0.75);
+        padding: 5px 14px;
+        border-radius: 999px;
+        letter-spacing: 1.2px;
+        box-shadow: 0 0 14px rgba(255, 109, 0, 0.35);
+    }
+
+    .yp-main-heading {
+        margin-top: 8px !important;
+        color: #ffffff !important;
+        text-shadow: 0 0 14px rgba(0, 255, 136, 0.75), 0 0 28px rgba(255, 109, 0, 0.65) !important;
+    }
+
+    .yp-lead-copy {
+        text-align: center !important;
+        color: #f8fafc !important;
+        max-width: 710px;
+        margin: 0 auto 14px auto !important;
+    }
+
+    .yp-sim-toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+        margin-bottom: 10px;
+    }
+
+    .yp-sim-btn {
+        font-family: 'Orbitron', sans-serif;
+        font-size: 0.68rem;
+        font-weight: 800;
+        padding: 8px 13px;
+        border-radius: 10px;
+        cursor: pointer;
+        border: 1.5px solid rgba(0, 242, 254, 0.65);
+        background: rgba(6, 18, 36, 0.88);
+        color: #e2e8f0;
+        transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .yp-sim-btn:hover {
+        transform: translateY(-2px);
+    }
+
+    .yp-sim-btn.mode-boost.is-selected {
+        background: linear-gradient(90deg, #ff7b00, #00ff88);
+        color: #050a14;
+        border-color: #ffffff;
+        box-shadow: 0 0 18px rgba(0, 255, 136, 0.65);
+    }
+
+    .yp-sim-btn.mode-rescue.is-selected {
+        background: linear-gradient(90deg, #ff2a55, #ff9e00);
+        color: #ffffff;
+        border-color: #ffe66d;
+        box-shadow: 0 0 18px rgba(255, 84, 0, 0.75);
+    }
+
+    .yp-sim-status-banner {
+        font-family: 'Rajdhani', sans-serif;
+        font-size: 0.95rem;
+        font-weight: 700;
+        color: #ffe66d;
+        background: rgba(255, 109, 0, 0.14);
+        border: 1px dashed rgba(255, 158, 0, 0.75);
+        border-radius: 10px;
+        padding: 7px 12px;
+        margin: 0 auto 14px auto;
+        max-width: 680px;
+    }
+
+    .yp-bubble-arena {
+        position: relative;
+        width: 100%;
+        height: 400px;
+        margin: 10px auto 16px auto;
+        border-radius: 20px;
+        background:
+            radial-gradient(circle at 50% 48%, rgba(255, 109, 0, 0.24), rgba(0, 255, 136, 0.12) 44%, rgba(5, 12, 26, 0.82) 86%);
+        border: 2px solid rgba(255, 136, 0, 0.65);
+        box-shadow: inset 0 0 28px rgba(0, 242, 254, 0.16), 0 0 24px rgba(255, 109, 0, 0.22);
+        overflow: hidden;
+    }
+
+    .yp-arena-watermark {
+        position: absolute;
+        left: 50%;
+        top: 48%;
+        width: 230px;
+        height: 230px;
+        transform: translate(-50%, -50%);
+        border-radius: 50%;
+        object-fit: cover;
+        opacity: 0.14;
+        filter: saturate(1.6) blur(0.5px);
+        pointer-events: none;
+        z-index: 0;
+    }
+
+    .yp-links-svg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 1;
+        pointer-events: none;
+    }
+
+    .yp-link-line {
+        stroke-width: 2.8;
+        stroke-dasharray: 12 8;
+        animation: ypFlowDash 1.4s linear infinite;
+        opacity: 0.95;
+        transition: stroke 0.3s ease, stroke-width 0.3s ease;
+    }
+
+    .yp-link-line.secondary {
+        stroke-width: 2;
+        stroke-dasharray: 7 9;
+        animation: ypFlowDashReverse 2s linear infinite;
+        opacity: 0.78;
+    }
+
+    .yp-link-line.rescue-beam {
+        stroke: #00ff88 !important;
+        stroke-width: 3.6;
+        animation: ypFlowDash 0.85s linear infinite;
+    }
+
+    @keyframes ypFlowDash {
+        to { stroke-dashoffset: -40; }
+    }
+
+    @keyframes ypFlowDashReverse {
+        to { stroke-dashoffset: 32; }
+    }
+
+    .yp-interwoven-sparks {
+        position: absolute;
+        inset: 0;
+        z-index: 2;
+        pointer-events: none;
+    }
+
+    .yp-spark-dot {
+        position: absolute;
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: #ffe66d;
+        box-shadow: 0 0 10px #ff5400, 0 0 16px #00ff88;
+        opacity: 0;
+    }
+
+    .sd-1 { left: 22%; top: 26%; animation: sparkWeaveA 2.2s infinite ease-in-out; }
+    .sd-2 { right: 22%; top: 26%; animation: sparkWeaveB 2.5s infinite ease-in-out 0.4s; background: #00f2fe; }
+    .sd-3 { left: 26%; bottom: 22%; animation: sparkWeaveC 2.1s infinite ease-in-out 0.8s; background: #00ff88; }
+    .sd-4 { right: 26%; bottom: 22%; animation: sparkWeaveD 2.4s infinite ease-in-out 1.2s; background: #ff7b00; }
+    .sd-5 { left: 50%; top: 20%; animation: sparkWeaveE 2.3s infinite ease-in-out 0.6s; }
+    .sd-6 { left: 50%; bottom: 18%; animation: sparkWeaveF 2.6s infinite ease-in-out 1.0s; background: #00ff88; }
+
+    @keyframes sparkWeaveA { 0%,100%{opacity:0;transform:translate(0,0)} 50%{opacity:1;transform:translate(95px,65px)} }
+    @keyframes sparkWeaveB { 0%,100%{opacity:0;transform:translate(0,0)} 50%{opacity:1;transform:translate(-95px,65px)} }
+    @keyframes sparkWeaveC { 0%,100%{opacity:0;transform:translate(0,0)} 50%{opacity:1;transform:translate(90px,-65px)} }
+    @keyframes sparkWeaveD { 0%,100%{opacity:0;transform:translate(0,0)} 50%{opacity:1;transform:translate(-90px,-65px)} }
+    @keyframes sparkWeaveE { 0%,100%{opacity:0;transform:translate(0,0)} 50%{opacity:1;transform:translate(0,95px)} }
+    @keyframes sparkWeaveF { 0%,100%{opacity:0;transform:translate(0,0)} 50%{opacity:1;transform:translate(0,-95px)} }
+
+    .yp-bubble {
+        position: absolute;
+        z-index: 4;
+        border-radius: 50%;
+        border: 2.5px solid #00f2fe;
+        background: radial-gradient(circle at 30% 25%, rgba(255, 158, 0, 0.25), rgba(6, 16, 34, 0.95) 75%);
+        color: #ffffff;
+        cursor: pointer;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 4px;
+        box-shadow: inset 0 0 14px rgba(0, 242, 254, 0.35), 0 0 18px rgba(0, 242, 254, 0.35);
+        transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+        animation: ypFloatBubble 3.2s ease-in-out infinite;
+    }
+
+    .yp-bubble:hover,
+    .yp-bubble.active-node {
+        transform: translate(-50%, -50%) scale(1.1);
+        border-color: #00ff88;
+        box-shadow: inset 0 0 18px rgba(0, 255, 136, 0.45), 0 0 26px rgba(0, 255, 136, 0.8), 0 0 36px rgba(255, 123, 0, 0.5);
+    }
+
+    .yp-bubble.boosted-node {
+        border-color: #ffe
+
         <!-- PORTADA RECTANGULAR WOW + CONTENEDORES 2x2 ELECTRÓNICOS $BEBO -->
         <div class="section electric-card">
             <div class="card-sparks">
