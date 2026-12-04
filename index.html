@@ -734,93 +734,17 @@
         .zfd-spark.s8 { animation: zfdSpark8 1.7s infinite ease-out 0.6s; background: #00f2fe; }
 
         /* ======================================================= */
-        /* SECCIÓN ESTELAR ESTILO ZARD CON CONTRATO FLOTANTE ENCIMA */
+        /* SECCIÓN ESTELAR LIMPIA ESTILO ZARD CON CONTRATO FLOTANTE */
         /* ======================================================= */
         .bebo-zard-showcase {
             position: relative;
-            border-radius: 24px;
-            border: 2px solid rgba(0, 242, 254, 0.75);
-            background: linear-gradient(160deg, rgba(6, 18, 36, 0.95), rgba(3, 10, 22, 0.99));
-            padding: 26px 16px 28px 16px;
+            border-radius: 22px;
+            border: 1.5px solid rgba(0, 242, 254, 0.35);
+            background: linear-gradient(180deg, #070d19 0%, #050912 100%);
+            padding: 28px 18px 28px 18px;
             margin: 22px 0;
             overflow: hidden;
-            box-shadow: 0 0 34px rgba(0, 242, 254, 0.25), inset 0 0 24px rgba(0, 255, 136, 0.1);
-        }
-
-        .bebo-zard-bg-photo {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            opacity: 0.24;
-            filter: saturate(1.45) contrast(1.15) brightness(0.88);
-            pointer-events: none;
-            z-index: 0;
-        }
-
-        .bebo-zard-grid-overlay {
-            position: absolute;
-            inset: 0;
-            background:
-                radial-gradient(circle at 50% 34%, rgba(0, 242, 254, 0.24), rgba(3, 10, 22, 0.85) 75%),
-                repeating-linear-gradient(
-                    90deg,
-                    transparent 0px,
-                    transparent 34px,
-                    rgba(0, 242, 254, 0.12) 35px,
-                    rgba(0, 255, 136, 0.14) 36px,
-                    transparent 37px
-                );
-            pointer-events: none;
-            z-index: 1;
-        }
-
-        .bebo-zard-bolts-svg {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 2;
-            pointer-events: none;
-            overflow: visible;
-        }
-
-        .bz-bolt {
-            fill: none;
-            stroke-linecap: round;
-            stroke-linejoin: round;
-            stroke-dasharray: 320;
-            stroke-dashoffset: 320;
-        }
-
-        .bz-bolt.b-cyan {
-            stroke: #00f2fe;
-            stroke-width: 2.5;
-            filter: drop-shadow(0 0 8px #00f2fe) drop-shadow(0 0 16px #0080ff);
-            animation: bzBoltStrike 1.5s infinite linear;
-        }
-
-        .bz-bolt.b-green {
-            stroke: #00ff88;
-            stroke-width: 2;
-            filter: drop-shadow(0 0 8px #00ff88) drop-shadow(0 0 14px #00f2fe);
-            animation: bzBoltStrike 1.9s infinite linear 0.45s;
-        }
-
-        .bz-bolt.b-white {
-            stroke: #ffffff;
-            stroke-width: 1.5;
-            filter: drop-shadow(0 0 10px #ffffff) drop-shadow(0 0 18px #00f2fe);
-            animation: bzBoltStrike 1.2s infinite linear 0.2s;
-        }
-
-        @keyframes bzBoltStrike {
-            0% { stroke-dashoffset: 320; opacity: 0; }
-            15% { opacity: 1; }
-            48% { stroke-dashoffset: 0; opacity: 1; }
-            65% { opacity: 0; }
-            100% { stroke-dashoffset: 0; opacity: 0; }
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55), 0 0 24px rgba(0, 242, 254, 0.12);
         }
 
         .bebo-zard-content {
@@ -834,16 +758,15 @@
         .bebo-eco-pill {
             display: inline-block;
             font-family: 'Orbitron', sans-serif;
-            font-size: 0.78rem;
-            font-weight: 800;
+            font-size: 0.72rem;
+            font-weight: 700;
             letter-spacing: 2px;
             text-transform: uppercase;
-            color: #00f2fe;
-            background: rgba(0, 242, 254, 0.12);
-            border: 1px solid rgba(0, 242, 254, 0.55);
-            padding: 6px 16px;
-            border-radius: 30px;
-            box-shadow: 0 0 16px rgba(0, 242, 254, 0.3);
+            color: #94a3b8;
+            background: rgba(15, 23, 42, 0.9);
+            border: 1px solid rgba(148, 163, 184, 0.25);
+            padding: 5px 14px;
+            border-radius: 20px;
             margin-bottom: 14px;
         }
 
@@ -858,20 +781,19 @@
             gap: 8px;
             max-width: 96%;
             padding: 8px 14px;
-            margin-bottom: -14px;
+            margin-bottom: -12px;
             border-radius: 999px;
-            background: linear-gradient(90deg, rgba(4, 18, 38, 0.96), rgba(8, 28, 54, 0.96));
-            border: 1.5px solid var(--green-glow);
-            box-shadow: 0 0 22px rgba(0, 255, 136, 0.45), 0 0 28px rgba(0, 242, 254, 0.45);
-            animation: floatBebo 3.4s ease-in-out infinite;
+            background: #091224;
+            border: 1.5px solid var(--dragon-blue);
+            box-shadow: 0 6px 22px rgba(0, 0, 0, 0.75), 0 0 18px rgba(0, 242, 254, 0.35);
+            animation: floatBebo 3.6s ease-in-out infinite;
         }
 
         .floating-contract-code {
             font-family: monospace;
             font-size: 0.78rem;
             font-weight: 700;
-            color: #ffffff;
-            text-shadow: 0 0 8px rgba(0, 242, 254, 0.8);
+            color: var(--dragon-blue);
             word-break: break-all;
         }
 
@@ -891,7 +813,7 @@
 
         .floating-copy-chip:hover {
             transform: scale(1.05);
-            box-shadow: 0 0 14px rgba(0, 255, 136, 0.85);
+            box-shadow: 0 0 14px rgba(0, 255, 136, 0.75);
         }
 
         /* Fila con imágenes chiquitas al principio y al final + logo central de BEBO */
@@ -901,35 +823,34 @@
             align-items: center;
             justify-content: center;
             gap: 18px;
-            margin: 6px auto 16px auto;
+            margin: 6px auto 18px auto;
             width: 100%;
             max-width: 540px;
         }
 
         .bebo-side-mini {
             position: relative;
-            width: 62px;
-            height: 62px;
+            width: 58px;
+            height: 58px;
             border-radius: 50%;
             flex-shrink: 0;
             display: flex;
             align-items: center;
             justify-content: center;
-            animation: ze3bOceanSwell 3.2s infinite ease-in-out;
+            animation: ze3bOceanSwell 3.6s infinite ease-in-out;
         }
 
         .bebo-side-mini.right-mini {
-            animation-delay: 0.75s;
+            animation-delay: 0.8s;
         }
 
         .bebo-side-mini::before {
             content: "";
             position: absolute;
-            inset: -5px;
+            inset: -4px;
             border-radius: 50%;
-            border: 2px dashed var(--dragon-blue);
-            box-shadow: 0 0 14px rgba(0, 242, 254, 0.75);
-            animation: ze3bSpinRight 4.5s linear infinite;
+            border: 1.8px dashed rgba(0, 242, 254, 0.65);
+            animation: ze3bSpinRight 5s linear infinite;
         }
 
         .bebo-side-mini img {
@@ -938,15 +859,15 @@
             border-radius: 50%;
             object-fit: cover;
             border: 2px solid var(--green-glow);
-            box-shadow: 0 0 16px rgba(0, 255, 136, 0.75);
+            box-shadow: 0 0 14px rgba(0, 255, 136, 0.55);
             position: relative;
             z-index: 2;
         }
 
         .bebo-center-stage {
             position: relative;
-            width: 190px;
-            height: 190px;
+            width: 182px;
+            height: 182px;
             border-radius: 50%;
             display: flex;
             align-items: center;
@@ -956,23 +877,20 @@
 
         .bebo-center-ring-1 {
             position: absolute;
-            inset: -8px;
+            inset: -7px;
             border-radius: 50%;
-            border: 3px dashed var(--dragon-blue);
-            border-top-color: #ffffff;
-            border-bottom-color: var(--green-glow);
-            box-shadow: 0 0 24px rgba(0, 242, 254, 0.85), inset 0 0 16px rgba(0, 255, 136, 0.45);
-            animation: ze3bSpinRight 4s linear infinite;
+            border: 2.5px dashed rgba(0, 242, 254, 0.8);
+            border-top-color: var(--green-glow);
+            box-shadow: 0 0 20px rgba(0, 242, 254, 0.45);
+            animation: ze3bSpinRight 4.5s linear infinite;
         }
 
         .bebo-center-ring-2 {
             position: absolute;
-            inset: -18px;
+            inset: -16px;
             border-radius: 50%;
-            border: 2px dotted var(--green-glow);
-            border-left-color: var(--dragon-blue);
-            box-shadow: 0 0 26px rgba(0, 255, 136, 0.5);
-            animation: ze3bSpinLeft 6.5s linear infinite;
+            border: 1.5px dotted rgba(0, 255, 136, 0.45);
+            animation: ze3bSpinLeft 7s linear infinite;
         }
 
         .bebo-center-logo-img {
@@ -983,34 +901,43 @@
             border-radius: 50%;
             object-fit: cover;
             border: 3px solid var(--green-glow);
-            box-shadow: 0 0 36px rgba(0, 242, 254, 0.9), 0 0 58px rgba(0, 255, 136, 0.55);
-            animation: floatBebo 3s ease-in-out infinite;
+            box-shadow: 0 0 30px rgba(0, 242, 254, 0.55), 0 0 46px rgba(0, 255, 136, 0.35);
+            animation: floatBebo 3.2s ease-in-out infinite;
         }
 
         .bebo-evolution-headline {
             font-family: 'Orbitron', sans-serif;
-            font-size: 1.55rem;
+            font-size: 1.5rem;
             font-weight: 900;
             color: #ffffff;
-            margin: 4px 0 10px 0;
-            letter-spacing: 1.6px;
+            margin: 4px 0 6px 0;
+            letter-spacing: 1.4px;
             text-transform: uppercase;
-            text-shadow: 0 0 16px rgba(0, 242, 254, 0.9), 0 0 32px rgba(0, 255, 136, 0.4);
+            text-shadow: 0 0 14px rgba(0, 242, 254, 0.45);
         }
 
         .bebo-evolution-headline span {
             color: var(--green-glow);
-            text-shadow: 0 0 14px rgba(0, 255, 136, 0.85);
+        }
+
+        .bebo-sub-ecosystem-label {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--dragon-blue);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin: 0 0 14px 0;
         }
 
         .bebo-tech-desc {
-            font-family: 'Rajdhani', 'Poppins', sans-serif;
-            font-size: 1.04rem;
-            font-weight: 500;
-            line-height: 1.62;
-            color: #e2f4ff;
-            max-width: 700px;
-            margin: 0 auto 16px auto;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.92rem;
+            font-weight: 400;
+            line-height: 1.68;
+            color: #cbd5e1;
+            max-width: 680px;
+            margin: 0 auto 18px auto;
             text-align: center;
         }
 
@@ -1019,16 +946,16 @@
             flex-wrap: wrap;
             justify-content: center;
             gap: 8px;
-            margin-bottom: 18px;
+            margin-bottom: 20px;
         }
 
         .bebo-spec-chip {
             font-family: 'Orbitron', sans-serif;
-            font-size: 0.68rem;
+            font-size: 0.66rem;
             font-weight: 700;
-            color: #d8fff0;
-            background: rgba(0, 255, 136, 0.1);
-            border: 1px solid rgba(0, 255, 136, 0.45);
+            color: #e2e8f0;
+            background: rgba(15, 23, 42, 0.95);
+            border: 1px solid rgba(0, 242, 254, 0.3);
             padding: 5px 11px;
             border-radius: 10px;
             letter-spacing: 0.8px;
@@ -1037,29 +964,23 @@
         .ir-a-bebo-btn {
             display: inline-block;
             text-decoration: none;
-            padding: 13px 28px;
-            border-radius: 14px;
+            padding: 12px 26px;
+            border-radius: 12px;
             background: linear-gradient(90deg, #00ff88, #00f2fe);
-            border: 2px solid #ffffff;
+            border: 1px solid #ffffff;
             font-family: 'Orbitron', sans-serif;
-            font-size: 0.96rem;
+            font-size: 0.9rem;
             font-weight: 900;
-            letter-spacing: 1.6px;
+            letter-spacing: 1.5px;
             color: #03110a;
             text-transform: uppercase;
-            box-shadow: 0 0 26px rgba(0, 242, 254, 0.8), 0 0 18px rgba(0, 255, 136, 0.65);
+            box-shadow: 0 0 22px rgba(0, 242, 254, 0.55);
             transition: transform 0.25s ease, box-shadow 0.25s ease;
-            animation: beboCtaGlow 2.4s infinite ease-in-out;
         }
 
         .ir-a-bebo-btn:hover {
-            transform: translateY(-3px) scale(1.03);
-            box-shadow: 0 0 36px rgba(0, 242, 254, 0.95), 0 0 26px rgba(0, 255, 136, 0.85);
-        }
-
-        @keyframes beboCtaGlow {
-            0%, 100% { box-shadow: 0 0 22px rgba(0, 242, 254, 0.7), 0 0 14px rgba(0, 255, 136, 0.5); }
-            50% { box-shadow: 0 0 34px rgba(0, 242, 254, 0.95), 0 0 24px rgba(0, 255, 136, 0.85); }
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 0 30px rgba(0, 255, 136, 0.75);
         }
 
         /* ======================================================= */
@@ -1857,15 +1778,15 @@
 
         @keyframes floatBebo {
             0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-9px); }
+            50% { transform: translateY(-8px); }
         }
 
         @keyframes spinCW { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
         @keyframes spinCCW { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
 
         @keyframes ze3bOceanSwell {
-            0%, 100% { transform: translateY(4px) scale(0.93); }
-            50% { transform: translateY(-7px) scale(1.13); }
+            0%, 100% { transform: translateY(4px) scale(0.95); }
+            50% { transform: translateY(-6px) scale(1.1); }
         }
         @keyframes ze3bSpinRight { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
         @keyframes ze3bSpinLeft { 0% { transform: rotate(360deg); } 100% { transform: rotate(0deg); } }
@@ -1947,9 +1868,9 @@
             .ze3b-center { width: 98px; height: 98px; }
             .zaard-floating-divider { height: 110px; }
             .zfd-emblem-core { width: 80px; height: 80px; }
-            .bebo-center-stage { width: 162px; height: 162px; }
-            .bebo-side-mini { width: 52px; height: 52px; }
-            .bebo-evolution-headline { font-size: 1.28rem; }
+            .bebo-center-stage { width: 158px; height: 158px; }
+            .bebo-side-mini { width: 50px; height: 50px; }
+            .bebo-evolution-headline { font-size: 1.24rem; }
             .grid-links-2x2 { gap: 12px; }
             .card-link-big { padding: 16px 10px 14px 10px; min-height: 310px; }
             .card-link-big img.card-avatar-ring { width: 102px; height: 102px; }
@@ -1970,14 +1891,15 @@
             .splash-stage h1 { font-size: 1.65rem; }
             .splash-message-wide { font-size: 0.86rem; line-height: 1.55; }
             .quantum-title { font-size: 1.85rem; }
-            .floating-contract-pill { border-radius: 16px; padding: 8px 10px; margin-bottom: -10px; }
+            .floating-contract-pill { border-radius: 16px; padding: 7px 10px; margin-bottom: -10px; }
             .floating-contract-code { font-size: 0.7rem; }
-            .bebo-hero-triad { gap: 10px; }
+            .bebo-hero-triad { gap: 12px; }
             .bebo-center-stage { width: 144px; height: 144px; }
             .bebo-side-mini { width: 44px; height: 44px; }
             .bebo-evolution-headline { font-size: 1.12rem; }
-            .bebo-tech-desc { font-size: 0.96rem; }
-            .ir-a-bebo-btn { width: 100%; font-size: 0.88rem; padding: 12px 16px; }
+            .bebo-sub-ecosystem-label { font-size: 0.7rem; }
+            .bebo-tech-desc { font-size: 0.88rem; }
+            .ir-a-bebo-btn { width: 100%; font-size: 0.86rem; padding: 12px 16px; }
             .chart-frame-wrap { height: 340px; }
             .grid-links-2x2 { grid-template-columns: 1fr; gap: 14px; }
             .card-link-big { min-height: 295px; padding: 18px 14px 16px 14px; }
@@ -2162,19 +2084,8 @@
             </div>
         </div>
 
-        <!-- SECCIÓN ESTELAR ESTILO ZARD: CONTRATO FLOTANTE ENCIMA + LOGO BEBO CON MINI IMÁGENES A LOS LADOS + DESCRIPCIÓN TÉCNICA + IR A BEBO -->
+        <!-- SECCIÓN ESTELAR LIMPIA ESTILO ZARD: CONTRATO FLOTANTE ENCIMA + LOGO BEBO CON MINI IMÁGENES A LOS LADOS + DESCRIPCIÓN TÉCNICA + IR A BEBO -->
         <div class="bebo-zard-showcase electric-card" id="beboShowcaseSection">
-            <img class="bebo-zard-bg-photo" src="https://photos.pinksale.finance/file/pinksale-logo-upload/1796334228675-35fc8c2ffc998a3c9c344104cc32b977.png" alt="Fondo Electrónico BEBO">
-            <div class="bebo-zard-grid-overlay"></div>
-
-            <svg class="bebo-zard-bolts-svg" viewBox="0 0 800 420" preserveAspectRatio="none">
-                <polyline class="bz-bolt b-cyan" points="25,110 115,75 185,135 275,85 355,140" />
-                <polyline class="bz-bolt b-green" points="445,140 525,85 605,135 685,75 775,115" />
-                <polyline class="bz-bolt b-white" points="40,265 135,230 215,285 310,245 385,275" />
-                <polyline class="bz-bolt b-cyan" points="415,275 495,240 585,290 675,235 765,270" />
-                <polyline class="bz-bolt b-green" points="140,365 265,335 400,375 535,335 660,365" />
-            </svg>
-
             <div class="card-sparks">
                 <span class="c-spark cs1"></span>
                 <span class="c-spark cs2"></span>
@@ -2183,7 +2094,7 @@
             </div>
 
             <div class="bebo-zard-content">
-                <span class="bebo-eco-pill">ECOSISTEMA ZAARD INNOVATION</span>
+                <span class="bebo-eco-pill">ECOSISTEMA ZAARD INNOVATION • BNB SMART CHAIN</span>
 
                 <!-- Contrato flotando encima del logo -->
                 <div class="floating-contract-pill" title="Contrato BEBO en BNB Smart Chain">
@@ -2209,9 +2120,10 @@
                 </div>
 
                 <h2 class="bebo-evolution-headline">BEBO <span>LA EVOLUCIÓN DE LA WEB3</span></h2>
+                <div class="bebo-sub-ecosystem-label">ECOSISTEMA ZAARD INNOVATION</div>
 
                 <p class="bebo-tech-desc">
-                    <strong>BEBO TOKEN ($BEBO)</strong> es un activo digital estándar <strong>BEP-20</strong> desplegado sobre <strong>BNB Smart Chain</strong> bajo la arquitectura auditada de <strong>ZAARD INNOVATION</strong> y el sello técnico <strong>XENOCRYPT</strong>. Diseñado con lógica computacional determinista, transparencia on-chain verificable, propiedad renunciada y enrutamiento directo hacia pools descentralizados, sincroniza la fuerza de <strong>PANGA</strong>, la estabilidad de <strong>ZARED</strong> y la sinergia de <strong>ZYM</strong> para potenciar el núcleo de <strong>ZARD</strong> con trazabilidad en tiempo real.
+                    <strong>BEBO TOKEN ($BEBO)</strong> es un activo digital estándar <strong>BEP-20</strong> desplegado sobre <strong>BNB Smart Chain</strong> bajo la arquitectura auditada de <strong>ZAARD INNOVATION</strong> y el sello técnico <strong>XENOCRYPT</strong>. Construido con lógica computacional determinista, trazabilidad pública on-chain, propiedad renunciada y enrutamiento directo hacia pools descentralizados, sincroniza la fuerza de <strong>PANGA</strong>, la estabilidad de <strong>ZARED</strong> y la sinergia de <strong>ZYM</strong> para potenciar el núcleo de <strong>ZARD</strong> con lectura en tiempo real.
                 </p>
 
                 <div class="bebo-tech-specs-row">
